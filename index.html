@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Food Blog - Homework</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="app" class="page-shell" v-cloak>
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="brand">Food Blog</div>
+
+        <div class="food-placeholder">FOOD BLOG</div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="content">
+        <h1>COMMENTS</h1>
+
+        <!-- =========================
+           BRIANNA
+      ========================== -->
+        <article class="comment-card">
+          <div class="comment-header">
+            <button
+              class="profile-button"
+              type="button"
+              @click="showAuthor('Brianna')"
+              aria-label="View profile for Brianna"
+            >
+              <img
+                class="profile-image"
+                v-bind:src="profileImage"
+                alt="Brianna profile picture"
+              />
+            </button>
+
+            <div class="comment-meta">
+              <strong>Brianna</strong>
+
+              <span> — February 18, 2021 @ 3:30 pm </span>
+
+              <span class="reply"> REPLY </span>
+            </div>
+          </div>
+
+          <p>
+            Was amazing! My Walmart didn't have coriander in stock and didn't
+            have ground cumin. I used serrano instead of jalapeño. It was just
+            like my favorite tortilla soup from BJs. I am sending this recipe to
+            my family. I want everyone to try it!
+          </p>
+        </article>
+
+        <!-- =========================
+           LINH
+      ========================== -->
+        <article class="comment-card">
+          <div class="comment-header">
+            <button
+              class="profile-button"
+              type="button"
+              @click="showAuthor('LINH')"
+              aria-label="View profile for LINH"
+            >
+              <img
+                class="profile-image"
+                v-bind:src="profileImage"
+                alt="LINH profile picture"
+              />
+            </button>
+
+            <div class="comment-meta">
+              <strong>LINH</strong>
+
+              <span> — February 15, 2021 @ 9:46 am </span>
+
+              <span class="reply"> REPLY </span>
+            </div>
+          </div>
+
+          <p>
+            I just made this soup today and it is so tasty! I didn't have corn
+            at home but still turned out very good. It's a winner in my house
+            and one I will definitely make again.
+          </p>
+        </article>
+
+        <!-- =========================
+           CATHERINE
+      ========================== -->
+        <article class="comment-card">
+          <div class="comment-header">
+            <button
+              class="profile-button"
+              type="button"
+              @click="showAuthor('CATHERINE LEONARDO')"
+              aria-label="View profile for Catherine Leonardo"
+            >
+              <img
+                class="profile-image"
+                v-bind:src="profileImage"
+                alt="Catherine Leonardo profile picture"
+              />
+            </button>
+
+            <div class="comment-meta">
+              <strong>CATHERINE LEONARDO</strong>
+
+              <span> — February 13, 2021 @ 12:58 pm </span>
+
+              <span class="reply"> REPLY </span>
+            </div>
+          </div>
+
+          <p>
+            I LOVE this White Chicken Chili! You are right, it is satisfying and
+            delicious. It freezes very well and will be an all-time favorite for
+            sure.
+          </p>
+        </article>
+
+        <!-- =========================
+           KALI
+      ========================== -->
+        <article class="comment-card">
+          <div class="comment-header">
+            <button
+              class="profile-button"
+              type="button"
+              @click="showAuthor('KALI')"
+              aria-label="View profile for Kali"
+            >
+              <img
+                class="profile-image"
+                v-bind:src="profileImage"
+                alt="Kali profile picture"
+              />
+            </button>
+
+            <div class="comment-meta">
+              <strong>KALI</strong>
+
+              <span> — February 13, 2021 @ 11:31 am </span>
+
+              <span class="reply"> REPLY </span>
+            </div>
+          </div>
+
+          <p>
+            This recipe is dynamite! My partner usually won't eat beans but he
+            finished the whole pot. This is a crowd-pleaser that I am going to
+            add to my regular recipe rotation.
+          </p>
+        </article>
+      </main>
+
+      <!-- =========================
+         PROFILE POPUP
+    ========================== -->
+
+      <div
+        class="profile-overlay"
+        v-if="selectedAuthor"
+        @click.self="closeAuthor"
+      >
+        <section class="profile-box">
+          <button class="close-x" type="button" @click="closeAuthor">
+            &times;
+          </button>
+
+          <h2>{{ selectedAuthor.name }}</h2>
+
+          <p class="profile-bio">
+            <strong>Bio:</strong>
+            {{ selectedAuthor.bio }}
+          </p>
+
+          <button class="close-button" type="button" @click="closeAuthor">
+            Close
+          </button>
+        </section>
+      </div>
+
+      <!-- FOOTER -->
+      <footer>© Copyright FOOD BLOG</footer>
+    </div>
+
+    <!-- VUE -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+
+    <!-- APP JS -->
+    <script src="app.js"></script>
+  </body>
+</html>

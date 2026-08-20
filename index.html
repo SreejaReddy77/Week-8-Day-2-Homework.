@@ -169,18 +169,28 @@
         v-if="selectedAuthor"
         @click.self="closeAuthor"
       >
-        <section class="profile-box">
-          <button class="close-x" type="button" @click="closeAuthor">
+        <section class="profile-box" role="dialog" aria-modal="true">
+          <!-- X BUTTON -->
+          <button
+            class="close-x"
+            type="button"
+            @click="closeAuthor"
+            aria-label="Close profile"
+          >
             &times;
           </button>
 
+          <!-- AUTHOR NAME -->
           <h2>{{ selectedAuthor.name }}</h2>
 
+          <!-- BIO -->
           <p class="profile-bio">
             <strong>Bio:</strong>
+
             {{ selectedAuthor.bio }}
           </p>
 
+          <!-- CLOSE BUTTON -->
           <button class="close-button" type="button" @click="closeAuthor">
             Close
           </button>
